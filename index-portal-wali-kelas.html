@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="Portal resmi pengisian peringkat kelas dan pengumpulan leger nilai wali kelas MA dan MTs Al-Ittifaqiah Indralaya Kampus Kuripan.">
+  <title>Portal Wali Kelas | Al-Ittifaqiah Kampus Kuripan</title>
+  <style>
+    :root{
+      --navy:#10243a;--navy2:#193b58;--blue:#285777;--gold:#d8b56e;
+      --ink:#1b2a3a;--muted:#697b8e;--paper:#f3f6fa;--line:#e3eaf1;
+      --white:#fff;--green:#23734d;--green-soft:#eaf5ef;
+      --shadow:0 18px 45px rgba(20,43,65,.08)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}
+    .topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1120px)/2));}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .brand-mark{height:42px;width:42px;border-radius:13px;background:var(--navy);display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:19px;letter-spacing:-1px;box-shadow:0 5px 12px #10243a22}
+    .brand-name{font-size:13px;line-height:1.25;font-weight:850;letter-spacing:.7px;color:var(--navy)}
+    .brand-name small{display:block;font-size:10px;font-weight:600;letter-spacing:.2px;color:#7a8998;margin-top:4px}
+    .top-pill{display:flex;align-items:center;gap:8px;color:#526578;font-size:12px;font-weight:700;background:#f4f7fa;border:1px solid var(--line);border-radius:30px;padding:9px 13px}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:#35a36c;box-shadow:0 0 0 4px #35a36c18}
+    .hero{background:radial-gradient(circle at 85% 15%,#ffffff14 0 2px,transparent 3px),linear-gradient(120deg,#10243a,#173b59 68%,#23506b);color:#fff;position:relative;overflow:hidden}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff17;border-radius:50%;pointer-events:none}
+    .hero:before{width:420px;height:420px;right:-90px;top:-260px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
+    .hero:after{width:190px;height:190px;right:18%;bottom:-150px}
+    .hero-inner{max-width:1120px;margin:auto;padding:58px 24px 78px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#e8cb8d;font-size:10px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:24px;height:1px;background:var(--gold)}
+    h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-1.6px;max-width:720px;margin:17px 0 14px}
+    .hero-desc{max-width:660px;color:#d6e2ec;font-size:14px;line-height:1.8;margin:0}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+    .meta-chip{border:1px solid #ffffff2a;background:#ffffff0d;border-radius:8px;padding:8px 11px;color:#e6edf3;font-size:11px;font-weight:650}
+    .main{max-width:1120px;margin:-29px auto 0;padding:0 24px 56px;position:relative;z-index:2}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 17px}
+    .section-kicker{font-size:10px;letter-spacing:1.5px;color:#9a783d;font-weight:850;text-transform:uppercase;margin-bottom:6px}
+    .section-head h2{font-size:20px;color:var(--navy);margin:0;letter-spacing:-.4px}
+    .section-note{font-size:11px;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:258px;transition:transform .2s,box-shadow .2s}
+    .card:hover{transform:translateY(-3px);box-shadow:0 22px 48px #142b4115}
+    .card-top{display:flex;align-items:center;justify-content:space-between}
+    .level{background:#fbf5e9;color:#987333;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:850;letter-spacing:1px}
+    .symbol{height:48px;width:48px;border-radius:14px;background:#edf3f8;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}
+    .card h3{font-size:23px;color:var(--navy);margin:18px 0 7px;letter-spacing:-.5px}
+    .card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 22px;max-width:420px}
+    .action{margin-top:auto;text-decoration:none;background:var(--navy);color:#fff;border-radius:10px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;transition:background .2s}
+    .action:hover{background:#245071}
+    .arrow{font-size:18px;color:var(--gold);line-height:1}
+    .upload-card{margin-top:19px;background:linear-gradient(105deg,#fff,#fbfdfc);border:1px solid #dcebe2;border-radius:17px;padding:21px 23px;display:flex;align-items:center;gap:16px;box-shadow:0 12px 30px #1c49300a}
+    .upload-symbol{width:49px;height:49px;flex:none;border-radius:14px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:25px;font-weight:900}
+    .upload-copy{flex:1}
+    .upload-label{font-size:9px;font-weight:900;letter-spacing:1.5px;color:var(--green)}
+    .upload-copy h3{font-size:18px;margin:5px 0 4px;color:var(--navy)}
+    .upload-copy p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+    .upload-action{white-space:nowrap;text-decoration:none;background:var(--green);color:#fff;border-radius:10px;padding:13px 16px;font-size:12px;font-weight:800;transition:background .2s}
+    .upload-action:hover{background:#185b3b}
+    .upload-action span{color:#d7efdf;font-size:16px;margin-left:8px}
+    .steps{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px 23px}
+    .steps-head{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+    .info-icon{height:34px;width:34px;flex:none;border-radius:10px;background:#fff6e6;color:#a07832;display:grid;place-items:center;font-weight:900}
+    .steps h4{font-size:14px;margin:0;color:var(--navy)}
+    .steps-sub{font-size:11px;color:var(--muted);margin-top:3px}
+    .step-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 22px;counter-reset:step}
+    .step{display:flex;align-items:flex-start;gap:10px;color:#536579;font-size:11px;line-height:1.65}
+    .step:before{counter-increment:step;content:counter(step);height:23px;width:23px;flex:none;border-radius:8px;background:#f0f4f8;color:var(--navy);font-size:10px;font-weight:850;display:grid;place-items:center}
+    .reminder{margin-top:16px;padding:12px 14px;border-radius:10px;background:#f7f9fc;color:#68798a;font-size:11px;line-height:1.65;border:1px solid #edf1f5}
+    .reminder strong{color:var(--navy)}
+    footer{background:#fff;border-top:1px solid var(--line);padding:23px 20px;text-align:center;color:#8290a0;font-size:10px;line-height:1.8}
+    footer strong{color:#40566b;font-size:11px}
+    :focus-visible{outline:3px solid #d8b56e;outline-offset:3px}
+    @media(max-width:680px){
+      .topbar{height:64px;padding:0 17px}.top-pill{font-size:10px;padding:8px 10px}
+      .hero-inner{padding:43px 19px 65px}.hero-desc{font-size:13px}
+      .main{padding:0 15px 40px}.cards{grid-template-columns:1fr;gap:13px}
+      .card{min-height:225px;padding:21px}.card h3{font-size:21px}
+      .section-head{align-items:flex-start;flex-direction:column;gap:5px}
+      .upload-card{align-items:flex-start;flex-wrap:wrap;padding:19px}
+      .upload-copy{min-width:calc(100% - 68px)}
+      .upload-action{width:100%;text-align:center}
+      .steps{padding:19px}.step-list{grid-template-columns:1fr;gap:11px}
+    }
+    @media(max-width:360px){.brand-name{font-size:11px}.top-pill{font-size:9px}.hero-meta{gap:6px}.meta-chip{font-size:9px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Portal Akademik Al-Ittifaqiah">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <span class="brand-name">PORTAL AKADEMIK<small>AL-ITTIFAQIAH · KAMPUS KURIPAN</small></span>
+    </a>
+    <div class="top-pill"><span class="live-dot" aria-hidden="true"></span> Layanan Wali Kelas</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Layanan Administrasi Akademik</div>
+      <h1>Portal Pengisian<br>Peringkat Kelas</h1>
+      <p class="hero-desc">Selamat datang di portal layanan wali kelas MA dan MTs Al-Ittifaqiah Indralaya Kampus Kuripan. Gunakan halaman ini untuk mengisi peringkat kelas dan mengumpulkan leger nilai.</p>
+      <div class="hero-meta">
+        <span class="meta-chip">Tahun Pelajaran 2026/2027</span>
+        <span class="meta-chip">Jenjang MA &amp; MTs</span>
+        <span class="meta-chip">Tata Usaha</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="section-head">
+      <div><div class="section-kicker">Langkah 01</div><h2>Pilih Jenjang Pendidikan</h2></div>
+      <span class="section-note">Buka lembar kerja sesuai kelas yang diampu</span>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-top"><span class="level">MADRASAH ALIYAH</span><span class="symbol" aria-hidden="true">MA</span></div>
+        <h3>Peringkat Kelas MA</h3>
+        <p>Lembar kerja pengisian dan pembaruan peringkat kelas untuk wali kelas jenjang Madrasah Aliyah.</p>
+        <a class="action" href="https://docs.google.com/spreadsheets/d/1FsKWANW8wtPrldCDl3YY4SXBx1iGkOxo/edit?usp=sharing&amp;ouid=108114736022772609957&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Buka Spreadsheet MA <span class="arrow" aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="level">MADRASAH TSANAWIYAH</span><span class="symbol" aria-hidden="true">MTs</span></div>
+        <h3>Peringkat Kelas MTs</h3>
+        <p>Lembar kerja pengisian dan pembaruan peringkat kelas untuk wali kelas jenjang Madrasah Tsanawiyah.</p>
+        <a class="action" href="https://docs.google.com/spreadsheets/d/1SU0JWzSvK2v5r6a5wRCVpH6JWcOeI46G/edit?usp=drivesdk&amp;ouid=108114736022772609957&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Buka Spreadsheet MTs <span class="arrow" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+
+    <div class="section-head" style="margin-top:29px;margin-bottom:13px">
+      <div><div class="section-kicker">Langkah 02</div><h2>Pengumpulan Leger Nilai</h2></div>
+    </div>
+    <section class="upload-card" aria-label="Upload leger nilai">
+      <div class="upload-symbol" aria-hidden="true">↑</div>
+      <div class="upload-copy">
+        <span class="upload-label">PENGUMPULAN DOKUMEN</span>
+        <h3>Upload Leger Nilai</h3>
+        <p>Setelah pengisian peringkat kelas selesai, silakan unggah dokumen leger nilai melalui formulir resmi berikut.</p>
+      </div>
+      <a class="upload-action" href="https://forms.gle/CLEx43brWGqSc39V6" target="_blank" rel="noopener noreferrer">Buka Form Upload <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="steps" aria-labelledby="petunjuk-title">
+      <div class="steps-head">
+        <div class="info-icon" aria-hidden="true">i</div>
+        <div><h4 id="petunjuk-title">Petunjuk Pelaksanaan</h4><div class="steps-sub">Mohon perhatikan tahapan berikut sebelum menyelesaikan pengisian.</div></div>
+      </div>
+      <div class="step-list">
+        <div class="step">Pilih jenjang MA atau MTs sesuai tugas sebagai wali kelas.</div>
+        <div class="step">Pastikan menggunakan akun Google yang telah diberikan akses.</div>
+        <div class="step">Isi data peringkat dengan teliti sesuai hasil pengolahan nilai.</div>
+        <div class="step">Jangan mengubah struktur, format, atau rumus pada spreadsheet.</div>
+        <div class="step">Periksa kembali data sebelum meninggalkan lembar kerja.</div>
+        <div class="step">Unggah leger nilai melalui formulir pada Langkah 02.</div>
+      </div>
+      <div class="reminder"><strong>Perhatian:</strong> Pastikan pengisian spreadsheet dan upload leger nilai telah diselesaikan. Jika mengalami kendala akses atau pengisian, silakan menghubungi Tata Usaha.</div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Al-Ittifaqiah Indralaya · Kampus Kuripan</strong><br>
+    Portal Pengisian Peringkat Kelas dan Pengumpulan Leger Nilai<br>
+    © <span id="year">2026</span> · Tata Usaha
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
